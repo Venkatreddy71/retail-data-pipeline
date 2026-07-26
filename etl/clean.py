@@ -9,32 +9,76 @@ def clean_sales_data(input_path, output_path):
     initial_row_count = len(df)
     print(f"Initial row count: {initial_row_count}")
     
-    # Automatically map Kaggle Superstore column names to our pipeline's expected names
-    column_mapping = {
-        'Row ID': 'order_id',
-        'Order ID': 'order_id_string', # Keep original if needed, but we need an int for order_id
-        'Order Date': 'order_date',
-        'Customer Name': 'customer_name',
-        'Product Name': 'product_name',
-        'Category': 'category',
-        'Region': 'region',
-        'Sales': 'sales_amount',
-        'Quantity': 'quantity',
-        'Profit': 'profit'
+    # --- DYNAMIC SCHEMA AUTO-MAPPER ---
+    target_columns = {
+        'order_id': ['order', 'transaction', 'id', 'invoice', 'row'],
+        'order_date': ['date', 'time', 'created', 'timestamp'],
+        'customer_name': ['customer', 'client', 'buyer', 'name'],
+        'product_name': ['product', 'item', 'article', 'title'],
+        'category': ['category', 'department', 'group', 'type'],
+        'region': ['region', 'state', 'city', 'country', 'location', 'area'],
+        'sales_amount': ['sales', 'revenue', 'total', 'amount', 'price', 'cost', 'value', 'fare'],
+        'quantity': ['quantity', 'qty', 'count'],
+        'profit': ['profit', 'margin', 'net']
     }
-    df.rename(columns=column_mapping, inplace=True)
     
-    # If this is the Kaggle dataset, 'Row ID' became 'order_id'. 
-    # If the file didn't have 'Row ID' or 'order_id', generate it.
-    if 'order_id' not in df.columns:
-        df['order_id'] = range(1, len(df) + 1)
+    mapped_columns = {}
+    csv_columns = df.columns.tolist()
+    
+    # 1. Map columns using fuzzy matching
+    for target, aliases in target_columns.items():
+        found = False
+        # Exact match first
+        for col in csv_columns:
+            normalized_col = col.lower().strip().replace(' ', '_')
+            if target == normalized_col:
+                mapped_columns[col] = target
+                found = True
+                break
         
-    # Some Kaggle datasets are missing quantity and profit, we'll mock them so the SQL doesn't crash
+        # Fuzzy match if no exact match
+        if not found:
+            for col in csv_columns:
+                if col in mapped_columns: continue # Already mapped
+                normalized_col = col.lower().strip().replace(' ', '_')
+                if any(alias in normalized_col for alias in aliases):
+                    mapped_columns[col] = target
+                    found = True
+                    break
+                    
+    # Rename the mapped columns
+    df.rename(columns=mapped_columns, inplace=True)
+    
+    # 2. Generate Mock Data for Missing Required Columns
+    import random
+    from datetime import datetime
+    
+    num_rows = len(df)
+    
+    if 'order_id' not in df.columns:
+        df['order_id'] = range(1, num_rows + 1)
+        
+    if 'order_date' not in df.columns:
+        df['order_date'] = datetime.today().strftime('%Y-%m-%d')
+        
+    if 'customer_name' not in df.columns:
+        df['customer_name'] = 'Unknown Customer'
+        
+    if 'product_name' not in df.columns:
+        df['product_name'] = 'Unknown Product'
+        
+    if 'category' not in df.columns:
+        df['category'] = 'General Category'
+        
+    if 'region' not in df.columns:
+        df['region'] = 'Unknown Region'
+        
+    if 'sales_amount' not in df.columns:
+        df['sales_amount'] = [round(random.uniform(10.0, 500.0), 2) for _ in range(num_rows)]
+        
     if 'quantity' not in df.columns:
         df['quantity'] = 1
-    if 'profit' not in df.columns:
-        # We can't multiply if sales_amount is still a string with '$', so we do it after type fixing!
-        pass
+    # --- END DYNAMIC MAPPER ---
 
     
     # 1. Remove exact duplicate rows

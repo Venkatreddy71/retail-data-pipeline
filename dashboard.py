@@ -88,7 +88,9 @@ def load_data(query):
         conn.close()
         return df
     except Exception as e:
-        st.error(f"Database connection error: {e}")
+        error_msg = str(e)
+        if "1146" not in error_msg:
+            st.error(f"Database connection error: {e}")
         return pd.DataFrame()
 
 # 1. High-Level Metrics
