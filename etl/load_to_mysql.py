@@ -12,9 +12,10 @@ def create_db_connection():
     try:
         connection = mysql.connector.connect(
             host=os.getenv("DB_HOST", "localhost"),
+            port=os.getenv("DB_PORT", "3306"),
             user=os.getenv("DB_USER", "root"),
             password=os.getenv("DB_PASSWORD", ""),
-            # We connect without specifying DB first so we can create it if it doesn't exist
+            database=os.getenv("DB_NAME", "defaultdb")
         )
         return connection
     except Error as e:
@@ -36,8 +37,6 @@ def execute_schema_file(connection, schema_file_path):
                 cursor.execute(statement)
         connection.commit()
         
-        # Now connect specifically to the retail_db
-        connection.database = os.getenv("DB_NAME", "retail_db")
         print("Schema initialized successfully.")
     except Error as e:
         print(f"Error executing schema file: {e}")

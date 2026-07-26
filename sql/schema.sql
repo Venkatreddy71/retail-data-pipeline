@@ -6,10 +6,8 @@
 -- quantitative data about the sales, surrounded by dimension tables containing 
 -- descriptive attributes.
 
--- Create a fresh database (wiping old fake data)
-DROP DATABASE IF EXISTS retail_db;
-CREATE DATABASE retail_db;
-USE retail_db;
+-- Using managed cloud database (defaultdb)
+-- We will just create tables directly.
 
 -- ------------------------------------------------------------------------------
 -- DIMENSION: Customers
