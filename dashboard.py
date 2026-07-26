@@ -57,16 +57,25 @@ with st.sidebar:
                 except Exception as e:
                     st.error(f"Pipeline failed: {e}")
 
+def get_secret(key, default_val):
+    try:
+        if key in st.secrets:
+            return st.secrets[key]
+        if "env" in st.secrets and key in st.secrets["env"]:
+            return st.secrets["env"][key]
+    except Exception:
+        pass
+    return os.getenv(key, default_val)
+
 # Function to fetch data
 @st.cache_data(ttl=600)
 def load_data(query):
     try:
-        # Use st.secrets if available, else fallback to local .env
-        host = st.secrets["DB_HOST"] if "DB_HOST" in st.secrets else os.getenv("DB_HOST", "localhost")
-        port = st.secrets["DB_PORT"] if "DB_PORT" in st.secrets else os.getenv("DB_PORT", "3306")
-        user = st.secrets["DB_USER"] if "DB_USER" in st.secrets else os.getenv("DB_USER", "root")
-        password = st.secrets["DB_PASSWORD"] if "DB_PASSWORD" in st.secrets else os.getenv("DB_PASSWORD", "")
-        database = st.secrets["DB_NAME"] if "DB_NAME" in st.secrets else os.getenv("DB_NAME", "retail_db")
+        host = get_secret("DB_HOST", "localhost")
+        port = get_secret("DB_PORT", "3306")
+        user = get_secret("DB_USER", "root")
+        password = get_secret("DB_PASSWORD", "")
+        database = get_secret("DB_NAME", "retail_db")
         
         conn = mysql.connector.connect(
             host=host,

@@ -16,9 +16,13 @@ except ImportError:
 def get_secret(key, default_val):
     if HAS_STREAMLIT:
         try:
-            # Streamlit secrets can be accessed via st.secrets
-            return st.secrets[key]
-        except (KeyError, FileNotFoundError, AttributeError):
+            # Check top level
+            if key in st.secrets:
+                return st.secrets[key]
+            # Check nested [env] block
+            if "env" in st.secrets and key in st.secrets["env"]:
+                return st.secrets["env"][key]
+        except Exception:
             pass
     return os.getenv(key, default_val)
 
