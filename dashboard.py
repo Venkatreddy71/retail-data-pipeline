@@ -61,17 +61,25 @@ with st.sidebar:
 @st.cache_data(ttl=600)
 def load_data(query):
     try:
+        # Use st.secrets if available, else fallback to local .env
+        host = st.secrets["DB_HOST"] if "DB_HOST" in st.secrets else os.getenv("DB_HOST", "localhost")
+        port = st.secrets["DB_PORT"] if "DB_PORT" in st.secrets else os.getenv("DB_PORT", "3306")
+        user = st.secrets["DB_USER"] if "DB_USER" in st.secrets else os.getenv("DB_USER", "root")
+        password = st.secrets["DB_PASSWORD"] if "DB_PASSWORD" in st.secrets else os.getenv("DB_PASSWORD", "")
+        database = st.secrets["DB_NAME"] if "DB_NAME" in st.secrets else os.getenv("DB_NAME", "retail_db")
+        
         conn = mysql.connector.connect(
-            host=os.getenv("DB_HOST", "localhost"),
-            port=os.getenv("DB_PORT", "3306"),
-            user=os.getenv("DB_USER", "root"),
-            password=os.getenv("DB_PASSWORD", ""),
-            database=os.getenv("DB_NAME", "retail_db")
+            host=host,
+            port=port,
+            user=user,
+            password=password,
+            database=database
         )
         df = pd.read_sql(query, conn)
         conn.close()
         return df
     except Exception as e:
+        st.error(f"Database connection error: {e}")
         return pd.DataFrame()
 
 # 1. High-Level Metrics

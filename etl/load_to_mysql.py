@@ -7,19 +7,37 @@ from dotenv import load_dotenv
 # Load environment variables
 load_dotenv()
 
+try:
+    import streamlit as st
+    HAS_STREAMLIT = True
+except ImportError:
+    HAS_STREAMLIT = False
+
+def get_secret(key, default_val):
+    if HAS_STREAMLIT:
+        try:
+            # Streamlit secrets can be accessed via st.secrets
+            return st.secrets[key]
+        except (KeyError, FileNotFoundError, AttributeError):
+            pass
+    return os.getenv(key, default_val)
+
 def create_db_connection():
     """Establishes connection to the MySQL server."""
     try:
         connection = mysql.connector.connect(
-            host=os.getenv("DB_HOST", "localhost"),
-            port=os.getenv("DB_PORT", "3306"),
-            user=os.getenv("DB_USER", "root"),
-            password=os.getenv("DB_PASSWORD", ""),
-            database=os.getenv("DB_NAME", "defaultdb")
+            host=get_secret("DB_HOST", "localhost"),
+            port=get_secret("DB_PORT", "3306"),
+            user=get_secret("DB_USER", "root"),
+            password=get_secret("DB_PASSWORD", ""),
+            database=get_secret("DB_NAME", "defaultdb")
         )
         return connection
     except Error as e:
         print(f"Error connecting to MySQL: {e}")
+        # In streamlit, we can also show this error if it crashes during upload
+        if HAS_STREAMLIT:
+            st.error(f"MySQL Connection Error: {e}")
         return None
 
 def execute_schema_file(connection, schema_file_path):
