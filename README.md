@@ -1,8 +1,20 @@
 # Retail Data Pipeline 🚀
 
-This project simulates a production-style, end-to-end data engineering pipeline. It takes a raw, messy dataset (like one you might receive from a third-party vendor or legacy system), cleans it using Python and Pandas, and loads it into a modeled MySQL relational data warehouse for business intelligence analysis.
+## 🌐 Live Data Application
+**View the Live Dashboard Here:** [https://venkatreddy71-retail-data-pipeline-dashboard-jiexkt.streamlit.app/](https://venkatreddy71-retail-data-pipeline-dashboard-jiexkt.streamlit.app/)
 
-## Architecture & Data Flow
+### About the Website
+This project features a fully interactive, cloud-deployed Data Application built with **Streamlit**. 
+It is hosted on **Streamlit Cloud** and connected to a live **Aiven Cloud MySQL Database**. 
+
+**How to use it:**
+1. **Upload Data:** Visitors can upload raw, messy sales CSV data directly via the sidebar in the browser.
+2. **Automated ETL:** Clicking "Run ETL Pipeline" triggers the Python backend to automatically clean the data (Pandas), initialize a Star Schema, and load the 10,000+ rows into the cloud MySQL database.
+3. **Interactive BI:** Once the pipeline completes, the dashboard queries the database in real-time to generate executive Key Performance Indicators (KPIs), Sales by Category charts (Plotly), and Regional Performance metrics.
+
+---
+
+## 🛠️ Architecture & Data Flow
 
 ```text
 [Raw CSV Data] ---> [etl/clean.py] ---> [Cleaned CSV Data]
