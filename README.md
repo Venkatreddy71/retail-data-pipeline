@@ -1,7 +1,7 @@
 # Retail Data Pipeline 🚀
 
 ## 🌐 Live Data Application
-**View the Live Dashboard Here:** [https://venkatreddy71-retail-data-pipeline-dashboard-jiexkt.streamlit.app/](https://venkatreddy71-retail-data-pipeline-dashboard-jiexkt.streamlit.app/)
+**Streamlit Cloud URL:** [https://venkatreddy71-retail-data-pipeline-dashboard-jiexkt.streamlit.app/](https://venkatreddy71-retail-data-pipeline-dashboard-jiexkt.streamlit.app/) *(Note: Streamlit Community Cloud apps hibernate after periods of inactivity and can be woken up from the Streamlit prompt when visited.)*
 
 ### About the Website
 This project features a fully interactive, cloud-deployed Data Application built with **Streamlit**. 
@@ -79,9 +79,10 @@ python etl/clean.py
 ### 4. Database Setup & Loading
 
 1. Ensure you have MySQL running locally.
-2. Copy `.env.example` to `.env` and fill in your database credentials:
+2. Copy `.env.example` to `.env` and fill in your database credentials (or configure `.streamlit/secrets.toml` locally without committing it):
    ```env
    DB_HOST=localhost
+   DB_PORT=3306
    DB_USER=root
    DB_PASSWORD=your_password
    DB_NAME=retail_db
