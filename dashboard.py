@@ -90,7 +90,7 @@ def load_data(query):
     except Exception as e:
         error_msg = str(e)
         if "1146" not in error_msg:
-            st.error(f"Database connection error: {e}")
+            st.error("Database connection error. Please verify database configuration and connectivity.")
         return pd.DataFrame()
 
 # 1. High-Level Metrics

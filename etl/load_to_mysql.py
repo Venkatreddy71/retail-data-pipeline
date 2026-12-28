@@ -38,10 +38,10 @@ def create_db_connection():
         )
         return connection
     except Error as e:
-        print(f"Error connecting to MySQL: {e}")
-        # In streamlit, we can also show this error if it crashes during upload
+        print(f"Error connecting to MySQL (errno={getattr(e, 'errno', 'unknown')})")
+        # In streamlit, avoid surfacing raw connection strings/host details to public visitors
         if HAS_STREAMLIT:
-            st.error(f"MySQL Connection Error: {e}")
+            st.error("MySQL connection error. Please verify database configuration and connectivity.")
         return None
 
 def execute_schema_file(connection, schema_file_path):
