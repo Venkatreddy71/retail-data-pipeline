@@ -1,16 +1,14 @@
 # Retail Data Pipeline 🚀
 
-## 🌐 Live Data Application
-**Streamlit Cloud URL:** [https://venkatreddy71-retail-data-pipeline-dashboard-jiexkt.streamlit.app/](https://venkatreddy71-retail-data-pipeline-dashboard-jiexkt.streamlit.app/) *(Note: Streamlit Community Cloud apps hibernate after periods of inactivity and can be woken up from the Streamlit prompt when visited.)*
+## 📊 Interactive Local Data Application
+This project features an interactive **Streamlit** + **Plotly** BI dashboard backed by an automated **Python ETL pipeline** and **MySQL Star Schema**.
 
-### About the Website
-This project features a fully interactive, cloud-deployed Data Application built with **Streamlit**. 
-It is hosted on **Streamlit Cloud** and connected to a live **Aiven Cloud MySQL Database**. 
+> **Implemented vs. Synthetic / Simulated Data Scope:** `etl/generate_data.py` creates synthetic retail datasets (`Customer_1..Customer_1000`, `Product_1..Product_100`), and `etl/clean.py` fills demonstration placeholder defaults (`10–500` `sales_amount` or `15%` margin) when required columns are absent from uploaded CSVs. The Pandas schema mapper, deduplicator, MySQL Star Schema loader (`fact_sales` + `dim_customers`, `dim_products`, `dim_regions`), SQL analytics queries, and Streamlit BI charts execute end-to-end against MySQL.
 
-**How to use it:**
-1. **Upload Data:** Visitors can upload raw, messy sales CSV data directly via the sidebar in the browser.
-2. **Automated ETL:** Clicking "Run ETL Pipeline" triggers the Python backend to automatically clean the data (Pandas), initialize a Star Schema, and load the 10,000+ rows into the cloud MySQL database.
-3. **Interactive BI:** Once the pipeline completes, the dashboard queries the database in real-time to generate executive Key Performance Indicators (KPIs), Sales by Category charts (Plotly), and Regional Performance metrics.
+**How to use it locally:**
+1. **Upload or Generate Data:** Upload raw sales CSV files in the Streamlit sidebar or generate a synthetic dataset with `etl/generate_data.py`.
+2. **Automated ETL:** Clicking "Run ETL Pipeline" executes `etl/clean.py` (Pandas cleaning/mapping) and `etl/load_to_mysql.py` to initialize the Star Schema and load rows into MySQL.
+3. **Interactive BI:** Once loaded, the dashboard queries MySQL (`st.cache_data`) to render executive KPI cards, Sales by Category charts (Plotly), Regional Performance metrics, and Monthly Revenue trends.
 
 ---
 
