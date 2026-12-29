@@ -41,7 +41,7 @@ It is hosted on **Streamlit Cloud** and connected to a live **Aiven Cloud MySQL 
 - `data/raw/`: The original, messy CSV data.
 - `data/processed/`: The cleaned, standardized CSV ready for loading.
 - `etl/generate_data.py`: A script to generate the synthetic messy dataset (useful for testing).
-- `etl/clean.py`: The Pandas script that deduplicates, handles nulls, and fixes data types.
+- `etl/clean.py`: The Pandas script that deduplicates, handles nulls, and fixes data types *(Note: if required columns such as `sales_amount` or `profit` are absent from arbitrary CSV inputs, `clean.py` fills demonstration placeholder values rather than deriving genuine accounting figures)*.
 - `etl/load_to_mysql.py`: The Python script that inserts the cleaned data into our MySQL database.
 - `sql/schema.sql`: The DDL statements to create our Star Schema.
 - `sql/analysis_queries.sql`: Advanced SQL queries for answering business questions.
@@ -50,14 +50,14 @@ It is hosted on **Streamlit Cloud** and connected to a live **Aiven Cloud MySQL 
 
 ### 1. Python Environment Setup
 
-Create a virtual environment and install the required packages:
+Create a virtual environment (`.venv` is excluded by `.gitignore`) and install the required packages:
 
 ```bash
-python -m venv venv
+python -m venv .venv
 # On Windows:
-.\venv\Scripts\activate
+.\.venv\Scripts\activate
 # On Mac/Linux:
-source venv/bin/activate
+source .venv/bin/activate
 
 pip install -r requirements.txt
 ```
@@ -91,6 +91,18 @@ python etl/clean.py
    ```bash
    python etl/load_to_mysql.py
    ```
+
+### 5. Run Dashboard & Automated Tests
+
+Launch the Streamlit dashboard locally:
+```bash
+streamlit run dashboard.py
+```
+
+Run the automated test suite covering Pandas ETL cleaning, synthetic end-to-end loading, and Streamlit `AppTest` rendering:
+```bash
+python -m unittest discover -s tests -v
+```
 
 ## Sample Output / Business Insights
 
