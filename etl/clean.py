@@ -47,7 +47,7 @@ def clean_sales_data(input_path, output_path):
                     break
                     
     # Rename the mapped columns
-    df.rename(columns=mapped_columns, inplace=True)
+    df = df.rename(columns=mapped_columns)
     
     # 2. Generate Mock Data for Missing Required Columns
     import random
@@ -82,7 +82,7 @@ def clean_sales_data(input_path, output_path):
 
     
     # 1. Remove exact duplicate rows
-    df.drop_duplicates(inplace=True)
+    df = df.drop_duplicates()
     duplicates_removed = initial_row_count - len(df)
     print(f"Removed {duplicates_removed} duplicate rows.")
     

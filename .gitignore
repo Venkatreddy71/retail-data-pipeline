@@ -1,18 +1,43 @@
-# Virtual Environment
+# Virtual environments
+.venv/
 venv/
 env/
+ENV/
+.Python
+
+# Byte-compiled / caches
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-# Environment Variables (Secrets)
+# Packaging / build outputs
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Environment variables & secrets (keep local only)
 .env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+secrets.toml
+*.pem
+*.key
 
-# Data Files (Often too large for Git or contain PII)
+# Data files (too large for Git or may contain generated/sensitive data)
 data/raw/*
 data/processed/*
 *.csv
 *.zip
 
-# OS Files
+# IDE & OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
 .DS_Store
 Thumbs.db
+*.log
